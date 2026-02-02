@@ -3,18 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1920, height=1080">
-  <title>Ask-It — Intro Motion Design</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Ask-It — Plan 1 : Accroche</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #6C5CE7;
-      --primary-light: #a29bfe;
-      --accent: #00cec9;
-      --dark: #0a0a0f;
-      --white: #ffffff;
-      --red: #ff4757;
-    }
-
     * {
       margin: 0;
       padding: 0;
@@ -25,493 +16,95 @@
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: var(--dark);
-      font-family: 'Space Grotesk', 'Inter', sans-serif;
-      color: var(--white);
+      background: #050508;
+      font-family: 'Space Grotesk', sans-serif;
     }
 
-    /* ============================================
-       SCENE 1: COUNTER (0s - 3s)
-       ============================================ */
-    #scene-counter {
+    /* ==========================================
+       SILHOUETTES LAYER (background)
+       ========================================== */
+    #silhouettes-layer {
       position: absolute;
       inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: var(--dark);
-      opacity: 0;
-      z-index: 10;
-    }
-
-    #scene-counter.active {
-      opacity: 1;
-    }
-
-    .counter-label {
-      font-size: 28px;
-      font-weight: 300;
-      color: rgba(255,255,255,0.6);
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    .counter-label.visible {
-      animation: fadeUp 0.5s ease forwards;
-    }
-
-    .counter-number {
-      font-size: 120px;
-      font-weight: 900;
-      font-family: 'Space Grotesk', monospace;
-      color: var(--white);
-      text-shadow: 0 0 60px rgba(108, 92, 231, 0.5);
-      transition: font-size 0.05s ease;
-      position: relative;
-    }
-
-    .counter-number::after {
-      content: '';
-      position: absolute;
-      bottom: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      transition: width 0.3s ease;
-    }
-
-    .counter-number.growing::after {
-      width: 100%;
-    }
-
-    .counter-subtitle {
-      font-size: 22px;
-      font-weight: 400;
-      color: rgba(255,255,255,0.5);
-      margin-top: 30px;
-      opacity: 0;
-    }
-
-    .counter-subtitle.visible {
-      animation: fadeUp 0.5s ease 0.2s forwards;
-    }
-
-    /* Particles around counter */
-    .particle {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--primary-light);
-      opacity: 0;
-    }
-
-    /* ============================================
-       SCENE 2: FAKE WEBPAGE + CURSOR (3s - 6s)
-       ============================================ */
-    #scene-webpage {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--dark);
-      opacity: 0;
-      z-index: 9;
-    }
-
-    #scene-webpage.active {
-      opacity: 1;
-    }
-
-    .browser-window {
-      width: 1200px;
-      height: 750px;
-      background: #1a1a2e;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 25px 80px rgba(108, 92, 231, 0.2);
-      position: relative;
-      transform: scale(0.95);
-      opacity: 0;
-    }
-
-    .browser-window.visible {
-      animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .browser-bar {
-      height: 44px;
-      background: #16162a;
-      display: flex;
-      align-items: center;
-      padding: 0 16px;
-      gap: 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-
-    .browser-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-    }
-
-    .browser-dot:nth-child(1) { background: #ff5f57; }
-    .browser-dot:nth-child(2) { background: #febc2e; }
-    .browser-dot:nth-child(3) { background: #28c840; }
-
-    .browser-url {
-      flex: 1;
-      margin-left: 20px;
-      height: 28px;
-      background: rgba(255,255,255,0.05);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      padding: 0 12px;
-      font-size: 13px;
-      color: rgba(255,255,255,0.4);
-    }
-
-    .browser-content {
-      position: relative;
-      height: calc(100% - 44px);
+      z-index: 1;
       overflow: hidden;
     }
 
-    .fake-page {
+    .silhouette {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 40px 60px;
-      transition: transform 1.5s ease;
-    }
-
-    .fake-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 60px;
-    }
-
-    .fake-logo {
-      width: 120px;
-      height: 30px;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      border-radius: 6px;
-      opacity: 0.7;
-    }
-
-    .fake-nav-links {
-      display: flex;
-      gap: 24px;
-    }
-
-    .fake-nav-link {
-      width: 60px;
-      height: 12px;
-      background: rgba(255,255,255,0.15);
-      border-radius: 4px;
-    }
-
-    .fake-hero {
-      text-align: center;
-      margin-bottom: 50px;
-    }
-
-    .fake-hero-title {
-      width: 500px;
-      height: 36px;
-      background: rgba(255,255,255,0.2);
-      border-radius: 6px;
-      margin: 0 auto 20px;
-    }
-
-    .fake-hero-subtitle {
-      width: 350px;
-      height: 16px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 4px;
-      margin: 0 auto 30px;
-    }
-
-    .fake-cta {
-      width: 180px;
-      height: 44px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      border-radius: 8px;
-      margin: 0 auto;
-      opacity: 0.8;
-    }
-
-    .fake-cards {
-      display: flex;
-      gap: 24px;
-      margin-top: 50px;
-    }
-
-    .fake-card {
-      flex: 1;
-      height: 180px;
-      background: rgba(255,255,255,0.05);
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 24px;
-    }
-
-    .fake-card-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      background: rgba(108, 92, 231, 0.3);
-      margin-bottom: 16px;
-    }
-
-    .fake-card-title {
-      width: 80%;
-      height: 14px;
-      background: rgba(255,255,255,0.15);
-      border-radius: 4px;
-      margin-bottom: 12px;
-    }
-
-    .fake-card-text {
-      width: 100%;
-      height: 10px;
-      background: rgba(255,255,255,0.08);
-      border-radius: 3px;
-      margin-bottom: 8px;
-    }
-
-    .fake-section-2 {
-      margin-top: 60px;
-      display: flex;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .fake-image-block {
-      flex: 1;
-      height: 250px;
-      background: rgba(108, 92, 231, 0.1);
-      border-radius: 12px;
-      border: 1px solid rgba(108, 92, 231, 0.2);
-    }
-
-    .fake-text-block {
-      flex: 1;
-    }
-
-    .fake-text-line {
-      height: 12px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 4px;
-      margin-bottom: 12px;
-    }
-
-    .fake-text-line:nth-child(1) { width: 90%; }
-    .fake-text-line:nth-child(2) { width: 100%; }
-    .fake-text-line:nth-child(3) { width: 75%; }
-    .fake-text-line:nth-child(4) { width: 85%; }
-
-    /* Cursor */
-    .cursor {
-      position: absolute;
-      z-index: 20;
-      width: 20px;
-      height: 20px;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .cursor.visible {
-      opacity: 1;
-    }
-
-    .cursor svg {
-      width: 20px;
-      height: 20px;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
-    }
-
-    /* Pop / Disappear effect */
-    .pop-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 15;
-      pointer-events: none;
-    }
-
-    .pop-fragment {
-      position: absolute;
-      background: #1a1a2e;
-      opacity: 0;
-    }
-
-    @keyframes fragmentExplode {
-      0% {
-        opacity: 1;
-        transform: scale(1) translate(0, 0) rotate(0deg);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(0.3) translate(var(--tx), var(--ty)) rotate(var(--rot));
-      }
-    }
-
-    /* Shrink + vanish for the browser */
-    @keyframes browserVanish {
-      0% {
-        transform: scale(1);
-        opacity: 1;
-        filter: blur(0);
-      }
-      50% {
-        transform: scale(0.6);
-        opacity: 0.5;
-        filter: blur(2px);
-      }
-      100% {
-        transform: scale(0);
-        opacity: 0;
-        filter: blur(10px);
-      }
-    }
-
-    .browser-window.vanish {
-      animation: browserVanish 0.5s cubic-bezier(0.55, 0, 1, 0.45) forwards;
-    }
-
-    /* ============================================
-       SCENE 3: BLACK SCREEN + TEXT (6s - 8s)
-       ============================================ */
-    #scene-blackscreen {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: var(--dark);
-      opacity: 0;
-      z-index: 8;
-    }
-
-    #scene-blackscreen.active {
-      opacity: 1;
-    }
-
-    .blackscreen-line {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 42px;
-      font-weight: 600;
-      color: var(--white);
-      opacity: 0;
-      transform: translateY(30px);
-      margin-bottom: 28px;
-    }
-
-    .blackscreen-line.visible {
-      animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .blackscreen-line .icon-ban {
-      font-size: 48px;
-      color: var(--red);
-      filter: drop-shadow(0 0 15px rgba(255, 71, 87, 0.4));
-    }
-
-    .blackscreen-line .highlight {
-      color: var(--primary-light);
-      font-weight: 700;
-    }
-
-    .blackscreen-line.pourquoi {
-      margin-top: 20px;
-      font-size: 56px;
-      font-weight: 700;
-    }
-
-    .blackscreen-line.pourquoi .question-mark {
-      font-size: 80px;
-      font-weight: 900;
-      color: var(--accent);
-      text-shadow: 0 0 40px rgba(0, 206, 201, 0.6);
-      animation: pulse 1s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.15); opacity: 0.8; }
-    }
-
-    /* ============================================
-       COMMON ANIMATIONS
-       ============================================ */
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes scaleIn {
-      from {
-        transform: scale(0.95);
-        opacity: 0;
-      }
-      to {
-        transform: scale(1);
-        opacity: 1;
-      }
-    }
-
-    @keyframes flash {
-      0% { opacity: 0; }
-      50% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-
-    /* Snap flash */
-    .snap-flash {
-      position: absolute;
-      inset: 0;
-      background: white;
-      opacity: 0;
-      z-index: 50;
-      pointer-events: none;
-    }
-
-    .snap-flash.active {
-      animation: flash 0.15s ease-out;
-    }
-
-    /* Progress bar */
-    #progress-bar {
-      position: fixed;
       bottom: 0;
-      left: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      z-index: 100;
-      transition: width 0.1s linear;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
-    /* Controls */
+    .silhouette.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .silhouette svg {
+      display: block;
+    }
+
+    /* ==========================================
+       TEXT LAYER (foreground)
+       ========================================== */
+    #text-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 200px;
+    }
+
+    #sentence {
+      font-size: 72px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+      text-align: center;
+      text-shadow: 0 0 60px rgba(0,0,0,0.9), 0 0 120px rgba(0,0,0,0.7);
+    }
+
+    #sentence .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(12px) scale(0.95);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      margin-right: 16px;
+    }
+
+    #sentence .word.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    #sentence .word.highlight {
+      color: #a29bfe;
+    }
+
+    /* ==========================================
+       OVERLAY GRADIENT (text readability)
+       ========================================== */
+    #overlay-gradient {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: radial-gradient(
+        ellipse 70% 60% at 50% 50%,
+        rgba(5, 5, 8, 0.85) 0%,
+        rgba(5, 5, 8, 0.4) 60%,
+        rgba(5, 5, 8, 0.1) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* ==========================================
+       CONTROLS
+       ========================================== */
     #controls {
       position: fixed;
       bottom: 30px;
@@ -537,251 +130,213 @@
       background: rgba(255,255,255,0.2);
     }
 
-    /* Timecode */
     #timecode {
       position: fixed;
       top: 20px;
       right: 30px;
       font-family: 'Space Grotesk', monospace;
-      font-size: 16px;
-      color: rgba(255,255,255,0.3);
+      font-size: 14px;
+      color: rgba(255,255,255,0.25);
       z-index: 200;
+    }
+
+    #progress-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #6C5CE7, #00cec9);
+      z-index: 100;
+      width: 0%;
     }
   </style>
 </head>
 <body>
 
-  <!-- PROGRESS BAR -->
-  <div id="progress-bar" style="width: 0%"></div>
+  <!-- BACKGROUND: silhouettes -->
+  <div id="silhouettes-layer"></div>
 
-  <!-- TIMECODE -->
-  <div id="timecode">00:00.000</div>
+  <!-- OVERLAY for text readability -->
+  <div id="overlay-gradient"></div>
 
-  <!-- SNAP FLASH -->
-  <div class="snap-flash" id="snap-flash"></div>
-
-  <!-- ==========================================
-       SCENE 1: COUNTER
-       ========================================== -->
-  <div id="scene-counter">
-    <div class="counter-label" id="counter-label">visiteurs aujourd'hui</div>
-    <div class="counter-number" id="counter-number">0</div>
-    <div class="counter-subtitle" id="counter-subtitle">arrivent sur votre site…</div>
+  <!-- FOREGROUND: text -->
+  <div id="text-layer">
+    <div id="sentence"></div>
   </div>
 
-  <!-- ==========================================
-       SCENE 2: FAKE WEBPAGE
-       ========================================== -->
-  <div id="scene-webpage">
-    <div class="browser-window" id="browser-window">
-      <div class="browser-bar">
-        <div class="browser-dot"></div>
-        <div class="browser-dot"></div>
-        <div class="browser-dot"></div>
-        <div class="browser-url">
-          <span>🔒 https://www.votre-site.com</span>
-        </div>
-      </div>
-      <div class="browser-content">
-        <div class="fake-page" id="fake-page">
-          <!-- Nav -->
-          <div class="fake-nav">
-            <div class="fake-logo"></div>
-            <div class="fake-nav-links">
-              <div class="fake-nav-link"></div>
-              <div class="fake-nav-link"></div>
-              <div class="fake-nav-link"></div>
-              <div class="fake-nav-link"></div>
-            </div>
-          </div>
-          <!-- Hero -->
-          <div class="fake-hero">
-            <div class="fake-hero-title"></div>
-            <div class="fake-hero-subtitle"></div>
-            <div class="fake-cta"></div>
-          </div>
-          <!-- Cards -->
-          <div class="fake-cards">
-            <div class="fake-card">
-              <div class="fake-card-icon"></div>
-              <div class="fake-card-title"></div>
-              <div class="fake-card-text"></div>
-              <div class="fake-card-text" style="width:80%"></div>
-            </div>
-            <div class="fake-card">
-              <div class="fake-card-icon"></div>
-              <div class="fake-card-title"></div>
-              <div class="fake-card-text"></div>
-              <div class="fake-card-text" style="width:70%"></div>
-            </div>
-            <div class="fake-card">
-              <div class="fake-card-icon"></div>
-              <div class="fake-card-title"></div>
-              <div class="fake-card-text"></div>
-              <div class="fake-card-text" style="width:85%"></div>
-            </div>
-          </div>
-          <!-- Section 2 -->
-          <div class="fake-section-2">
-            <div class="fake-image-block"></div>
-            <div class="fake-text-block">
-              <div class="fake-text-line"></div>
-              <div class="fake-text-line"></div>
-              <div class="fake-text-line"></div>
-              <div class="fake-text-line"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Cursor -->
-    <div class="cursor" id="cursor">
-      <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-        <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87c.45 0 .67-.54.35-.85L5.85 2.36a.5.5 0 0 0-.35.85z" fill="white" stroke="black" stroke-width="1"/>
-      </svg>
-    </div>
-  </div>
-
-  <!-- ==========================================
-       SCENE 3: BLACK SCREEN
-       ========================================== -->
-  <div id="scene-blackscreen">
-    <div class="blackscreen-line" id="line-acheter">
-      <span class="icon-ban">🚫</span>
-      <span>Sans <span class="highlight">acheter</span>.</span>
-    </div>
-    <div class="blackscreen-line" id="line-rdv">
-      <span class="icon-ban">🚫</span>
-      <span>Sans prendre <span class="highlight">rendez-vous</span>.</span>
-    </div>
-    <div class="blackscreen-line pourquoi" id="line-pourquoi">
-      <span>Sans que vous sachiez</span>
-      <span class="question-mark">pourquoi ?</span>
-    </div>
-  </div>
-
-  <!-- CONTROLS -->
+  <!-- UI -->
+  <div id="progress-bar"></div>
+  <div id="timecode">00:00</div>
   <div id="controls">
-    <button onclick="restartAnimation()">↻ Rejouer</button>
+    <button onclick="restart()">Rejouer</button>
   </div>
 
-  <!-- ==========================================
-       JAVASCRIPT — TIMELINE ENGINE
-       ========================================== -->
   <script>
-    // ---- TIMELINE ----
-    const TOTAL_DURATION = 8000; // 8 seconds
+    // ============================================
+    // CONFIG
+    // ============================================
+    const SCENE_DURATION = 3500; // 3.5s total for this shot
+    const WORDS = ["Chaque", "jour,", "des", "milliers", "de", "visiteurs", "arrivent", "sur", "votre", "site."];
+    const WORD_INTERVAL = 220; // ms between each word appearing
+    const WORD_START_DELAY = 300; // small delay before first word
+
+    // Silhouette timing
+    const SILHOUETTE_START = 0; // start immediately
+    const SILHOUETTE_PHASES = [
+      // { time (ms), count to add, row (0=front, 1=mid, 2=back) }
+      { t: 0,    count: 1,  row: 0 },
+      { t: 300,  count: 2,  row: 0 },
+      { t: 600,  count: 3,  row: 1 },
+      { t: 900,  count: 5,  row: 1 },
+      { t: 1200, count: 7,  row: 2 },
+      { t: 1500, count: 10, row: 2 },
+      { t: 1800, count: 12, row: 0 },
+      { t: 2100, count: 15, row: 1 },
+      { t: 2400, count: 20, row: 2 },
+      { t: 2700, count: 25, row: 0 },
+      { t: 3000, count: 30, row: 1 },
+    ];
+
+    // ============================================
+    // SILHOUETTE SVG GENERATOR
+    // ============================================
+    // Simple person silhouette variations
+    function createPersonSVG(height, variation) {
+      const h = height;
+      const headR = h * 0.12;
+      const bodyW = h * 0.3;
+
+      // Color variations (subtle dark blues/purples)
+      const colors = [
+        'rgba(108, 92, 231, 0.6)',
+        'rgba(162, 155, 254, 0.5)',
+        'rgba(0, 206, 201, 0.4)',
+        'rgba(108, 92, 231, 0.45)',
+        'rgba(130, 120, 220, 0.5)',
+        'rgba(90, 80, 200, 0.55)',
+      ];
+      const color = colors[variation % colors.length];
+
+      // Different body shapes for variety
+      const shapes = [
+        // Standard person
+        `<circle cx="${bodyW/2}" cy="${headR}" r="${headR}" fill="${color}"/>
+         <path d="M${bodyW*0.15} ${headR*2.2}
+                  Q${bodyW*0.1} ${h*0.55} ${bodyW*0.05} ${h}
+                  L${bodyW*0.95} ${h}
+                  Q${bodyW*0.9} ${h*0.55} ${bodyW*0.85} ${headR*2.2}
+                  Q${bodyW/2} ${headR*1.6} ${bodyW*0.15} ${headR*2.2}Z"
+               fill="${color}"/>`,
+        // Slightly wider person
+        `<circle cx="${bodyW/2}" cy="${headR}" r="${headR*0.95}" fill="${color}"/>
+         <path d="M${bodyW*0.1} ${headR*2.3}
+                  Q${bodyW*0.02} ${h*0.5} ${bodyW*0.0} ${h}
+                  L${bodyW*1.0} ${h}
+                  Q${bodyW*0.98} ${h*0.5} ${bodyW*0.9} ${headR*2.3}
+                  Q${bodyW/2} ${headR*1.7} ${bodyW*0.1} ${headR*2.3}Z"
+               fill="${color}"/>`,
+        // Slim person
+        `<circle cx="${bodyW/2}" cy="${headR*0.9}" r="${headR*0.9}" fill="${color}"/>
+         <path d="M${bodyW*0.2} ${headR*2.1}
+                  Q${bodyW*0.18} ${h*0.55} ${bodyW*0.12} ${h}
+                  L${bodyW*0.88} ${h}
+                  Q${bodyW*0.82} ${h*0.55} ${bodyW*0.8} ${headR*2.1}
+                  Q${bodyW/2} ${headR*1.5} ${bodyW*0.2} ${headR*2.1}Z"
+               fill="${color}"/>`,
+      ];
+
+      const shape = shapes[variation % shapes.length];
+      const svgW = Math.ceil(bodyW);
+
+      return `<svg width="${svgW}" height="${h}" viewBox="0 0 ${bodyW} ${h}" xmlns="http://www.w3.org/2000/svg">${shape}</svg>`;
+    }
+
+    // ============================================
+    // PLACE SILHOUETTES
+    // ============================================
+    const silhouettesLayer = document.getElementById('silhouettes-layer');
+    let allSilhouettes = [];
+    let silhouetteIndex = 0;
+
+    // Row configs: front (bigger, darker), mid, back (smaller, lighter)
+    const rowConfig = {
+      0: { minH: 280, maxH: 420, yOffset: 0, opacity: 0.7 },     // front
+      1: { minH: 180, maxH: 300, yOffset: -50, opacity: 0.45 },   // middle
+      2: { minH: 100, maxH: 200, yOffset: -120, opacity: 0.25 },  // back
+    };
+
+    function addSilhouettes(count, row) {
+      const config = rowConfig[row];
+      const screenW = 1920;
+
+      for (let i = 0; i < count; i++) {
+        const h = config.minH + Math.random() * (config.maxH - config.minH);
+        const variation = Math.floor(Math.random() * 6);
+
+        const el = document.createElement('div');
+        el.className = 'silhouette';
+        el.innerHTML = createPersonSVG(h, variation);
+
+        // Random horizontal position across the screen
+        const x = Math.random() * (screenW - 60);
+        el.style.left = x + 'px';
+        el.style.bottom = config.yOffset + 'px';
+        el.style.opacity = '0';
+
+        // Z-index based on row (back = lower)
+        el.style.zIndex = 3 - row;
+
+        // Slight scale variation
+        const scale = 0.8 + Math.random() * 0.4;
+        el.style.transform = `translateY(40px) scale(${scale})`;
+
+        // Store target opacity
+        el.dataset.targetOpacity = config.opacity;
+        el.dataset.scale = scale;
+
+        silhouettesLayer.appendChild(el);
+        allSilhouettes.push(el);
+      }
+    }
+
+    function showSilhouette(el) {
+      const targetOpacity = parseFloat(el.dataset.targetOpacity);
+      const scale = parseFloat(el.dataset.scale);
+      el.style.opacity = targetOpacity;
+      el.style.transform = `translateY(0) scale(${scale})`;
+      el.classList.add('visible');
+    }
+
+    // ============================================
+    // TEXT: word by word
+    // ============================================
+    const sentenceEl = document.getElementById('sentence');
+    let wordElements = [];
+
+    function buildSentence() {
+      sentenceEl.innerHTML = '';
+      wordElements = [];
+      WORDS.forEach(w => {
+        const span = document.createElement('span');
+        span.className = 'word';
+        span.textContent = w;
+        // Highlight key words
+        if (['milliers', 'visiteurs', 'site.'].includes(w)) {
+          span.classList.add('highlight');
+        }
+        sentenceEl.appendChild(span);
+        wordElements.push(span);
+      });
+    }
+
+    // ============================================
+    // TIMELINE
+    // ============================================
     let startTime = null;
     let animationId = null;
     let triggered = {};
+    let silhouetteQueue = [];
 
-    // DOM refs
-    const sceneCounter    = document.getElementById('scene-counter');
-    const sceneWebpage    = document.getElementById('scene-webpage');
-    const sceneBlack      = document.getElementById('scene-blackscreen');
-    const counterNumber   = document.getElementById('counter-number');
-    const counterLabel    = document.getElementById('counter-label');
-    const counterSubtitle = document.getElementById('counter-subtitle');
-    const browserWindow   = document.getElementById('browser-window');
-    const fakePage        = document.getElementById('fake-page');
-    const cursor          = document.getElementById('cursor');
-    const snapFlash       = document.getElementById('snap-flash');
-    const progressBar     = document.getElementById('progress-bar');
-    const timecodeEl      = document.getElementById('timecode');
-
-    // Scene activation
-    function showScene(scene) {
-      [sceneCounter, sceneWebpage, sceneBlack].forEach(s => {
-        s.style.zIndex = s === scene ? 10 : 1;
-      });
-      scene.classList.add('active');
-    }
-
-    function hideScene(scene) {
-      scene.classList.remove('active');
-    }
-
-    // ---- Counter animation ----
-    function animateCounter(elapsed) {
-      // 0ms - 2800ms: counter goes from 0 to ~47,832
-      const counterDuration = 2800;
-      const progress = Math.min(elapsed / counterDuration, 1);
-
-      // Eased progress (ease-in then fast)
-      const eased = progress < 0.3
-        ? Math.pow(progress / 0.3, 2) * 0.1
-        : 0.1 + (progress - 0.3) / 0.7 * 0.9;
-
-      const maxVal = 47832;
-      const value = Math.floor(eased * maxVal);
-
-      // Format with space separator
-      counterNumber.textContent = value.toLocaleString('fr-FR');
-
-      // Growing size: 120px -> 200px
-      const fontSize = 120 + (progress * 80);
-      counterNumber.style.fontSize = fontSize + 'px';
-
-      // Add glow as it grows
-      const glowIntensity = Math.floor(progress * 80);
-      counterNumber.style.textShadow = `0 0 ${30 + glowIntensity}px rgba(108, 92, 231, ${0.3 + progress * 0.5})`;
-
-      if (progress > 0.3) {
-        counterNumber.classList.add('growing');
-      }
-    }
-
-    // ---- Cursor animation ----
-    function animateCursor(elapsed) {
-      // Cursor appears and moves around the fake webpage
-      const sceneStart = 3000;
-      const local = elapsed - sceneStart;
-
-      // Browser center position
-      const bx = (1920 - 1200) / 2;
-      const by = (1080 - 750) / 2;
-
-      // Cursor waypoints (relative to viewport)
-      const waypoints = [
-        { t: 0,    x: bx + 900, y: by + 200 },
-        { t: 400,  x: bx + 600, y: by + 250 },
-        { t: 800,  x: bx + 400, y: by + 350 },
-        { t: 1200, x: bx + 500, y: by + 450 },
-        { t: 1600, x: bx + 700, y: by + 350 },
-        { t: 2000, x: bx + 600, y: by + 500 },
-      ];
-
-      // Find current segment
-      let from = waypoints[0], to = waypoints[1];
-      for (let i = 0; i < waypoints.length - 1; i++) {
-        if (local >= waypoints[i].t && local < waypoints[i + 1].t) {
-          from = waypoints[i];
-          to = waypoints[i + 1];
-          break;
-        }
-      }
-
-      const segProgress = Math.min((local - from.t) / (to.t - from.t), 1);
-      // Smooth ease
-      const ease = segProgress < 0.5
-        ? 2 * segProgress * segProgress
-        : -1 + (4 - 2 * segProgress) * segProgress;
-
-      const cx = from.x + (to.x - from.x) * ease;
-      const cy = from.y + (to.y - from.y) * ease;
-
-      cursor.style.left = cx + 'px';
-      cursor.style.top = cy + 'px';
-
-      // Scroll the fake page
-      if (local > 200) {
-        const scrollAmount = Math.min((local - 200) / 1800, 1) * 250;
-        fakePage.style.transform = `translateY(-${scrollAmount}px)`;
-      }
-    }
-
-    // ---- MAIN LOOP ----
     function trigger(key, fn) {
       if (!triggered[key]) {
         triggered[key] = true;
@@ -789,158 +344,93 @@
       }
     }
 
+    function prepareTimeline() {
+      // Prepare silhouette batches
+      silhouetteQueue = [];
+      SILHOUETTE_PHASES.forEach(phase => {
+        addSilhouettes(phase.count, phase.row);
+      });
+
+      // Map phases to their silhouette indices
+      let idx = 0;
+      SILHOUETTE_PHASES.forEach(phase => {
+        silhouetteQueue.push({
+          t: phase.t,
+          startIdx: idx,
+          endIdx: idx + phase.count
+        });
+        idx += phase.count;
+      });
+    }
+
     function tick(timestamp) {
       if (!startTime) startTime = timestamp;
       const elapsed = timestamp - startTime;
 
-      // Update timecode
+      // Timecode
       const sec = Math.floor(elapsed / 1000);
-      const ms = Math.floor(elapsed % 1000);
-      timecodeEl.textContent =
-        String(sec).padStart(2, '0') + ':' +
-        String(Math.floor((elapsed % 1000) / 10)).padStart(2, '0') + '.' +
-        String(ms % 10);
+      const ms = Math.floor((elapsed % 1000) / 10);
+      document.getElementById('timecode').textContent =
+        String(sec).padStart(2, '0') + ':' + String(ms).padStart(2, '0');
 
-      // Update progress
-      progressBar.style.width = Math.min(elapsed / TOTAL_DURATION * 100, 100) + '%';
+      // Progress bar
+      document.getElementById('progress-bar').style.width =
+        Math.min(elapsed / SCENE_DURATION * 100, 100) + '%';
 
-      // ===== SCENE 1: COUNTER (0 - 3000ms) =====
-      if (elapsed < 3000) {
-        trigger('scene1-start', () => {
-          showScene(sceneCounter);
-          setTimeout(() => counterLabel.classList.add('visible'), 100);
-          setTimeout(() => counterSubtitle.classList.add('visible'), 300);
-        });
-        animateCounter(elapsed);
-      }
+      // --- SILHOUETTES: reveal in waves ---
+      silhouetteQueue.forEach((batch, i) => {
+        if (elapsed >= batch.t) {
+          trigger('sil-' + i, () => {
+            for (let j = batch.startIdx; j < batch.endIdx; j++) {
+              // Stagger each silhouette within the batch
+              const delay = (j - batch.startIdx) * 30;
+              setTimeout(() => {
+                if (allSilhouettes[j]) showSilhouette(allSilhouettes[j]);
+              }, delay);
+            }
+          });
+        }
+      });
 
-      // ===== TRANSITION 1→2 (2800ms) =====
-      if (elapsed >= 2800) {
-        trigger('scene1-fadeout', () => {
-          sceneCounter.style.transition = 'opacity 0.3s ease';
-          sceneCounter.style.opacity = '0';
-        });
-      }
+      // --- TEXT: word by word ---
+      WORDS.forEach((w, i) => {
+        const wordTime = WORD_START_DELAY + i * WORD_INTERVAL;
+        if (elapsed >= wordTime) {
+          trigger('word-' + i, () => {
+            wordElements[i].classList.add('visible');
+          });
+        }
+      });
 
-      // ===== SCENE 2: FAKE WEBPAGE (3000ms - 5500ms) =====
-      if (elapsed >= 3000 && elapsed < 5800) {
-        trigger('scene2-start', () => {
-          showScene(sceneWebpage);
-          sceneWebpage.style.opacity = '1';
-          browserWindow.classList.add('visible');
-          setTimeout(() => cursor.classList.add('visible'), 300);
-        });
-        animateCursor(elapsed);
-      }
-
-      // ===== SNAP / POP (5200ms) =====
-      if (elapsed >= 5200) {
-        trigger('snap', () => {
-          // Flash
-          snapFlash.classList.add('active');
-          setTimeout(() => snapFlash.classList.remove('active'), 150);
-
-          // Browser vanish
-          browserWindow.classList.add('vanish');
-          cursor.classList.remove('visible');
-        });
-      }
-
-      // ===== TRANSITION 2→3 (5700ms) =====
-      if (elapsed >= 5700) {
-        trigger('scene2-fadeout', () => {
-          sceneWebpage.style.transition = 'opacity 0.2s ease';
-          sceneWebpage.style.opacity = '0';
-        });
-      }
-
-      // ===== SCENE 3: BLACK SCREEN (5900ms - 8000ms) =====
-      if (elapsed >= 5900) {
-        trigger('scene3-start', () => {
-          showScene(sceneBlack);
-          sceneBlack.style.opacity = '1';
-        });
-      }
-
-      if (elapsed >= 6000) {
-        trigger('line1', () => {
-          document.getElementById('line-acheter').classList.add('visible');
-        });
-      }
-
-      if (elapsed >= 6500) {
-        trigger('line2', () => {
-          document.getElementById('line-rdv').classList.add('visible');
-        });
-      }
-
-      if (elapsed >= 7100) {
-        trigger('line3', () => {
-          document.getElementById('line-pourquoi').classList.add('visible');
-        });
-      }
-
-      // Continue loop
-      if (elapsed < TOTAL_DURATION + 2000) {
+      // Continue
+      if (elapsed < SCENE_DURATION + 1000) {
         animationId = requestAnimationFrame(tick);
       }
     }
 
-    // ---- RESTART ----
-    function restartAnimation() {
-      if (animationId) cancelAnimationFrame(animationId);
-
-      // Reset all states
-      startTime = null;
-      triggered = {};
-
-      // Reset scenes
-      [sceneCounter, sceneWebpage, sceneBlack].forEach(s => {
-        s.classList.remove('active');
-        s.style.opacity = '0';
-        s.style.transition = 'none';
-        s.style.zIndex = 1;
-      });
-
-      // Reset counter
-      counterNumber.textContent = '0';
-      counterNumber.style.fontSize = '120px';
-      counterNumber.style.textShadow = '';
-      counterNumber.classList.remove('growing');
-      counterLabel.classList.remove('visible');
-      counterSubtitle.classList.remove('visible');
-
-      // Reset browser
-      browserWindow.classList.remove('visible', 'vanish');
-      browserWindow.style.animation = 'none';
-      fakePage.style.transform = 'translateY(0)';
-      cursor.classList.remove('visible');
-      cursor.style.left = '0';
-      cursor.style.top = '0';
-
-      // Reset black screen lines
-      ['line-acheter', 'line-rdv', 'line-pourquoi'].forEach(id => {
-        document.getElementById(id).classList.remove('visible');
-      });
-
-      // Reset flash
-      snapFlash.classList.remove('active');
-
-      // Reset progress
-      progressBar.style.width = '0%';
-
-      // Re-trigger
-      requestAnimationFrame(() => {
-        animationId = requestAnimationFrame(tick);
-      });
-    }
-
-    // ---- AUTO START ----
-    window.addEventListener('load', () => {
+    // ============================================
+    // INIT & RESTART
+    // ============================================
+    function init() {
+      buildSentence();
+      prepareTimeline();
       setTimeout(() => {
         animationId = requestAnimationFrame(tick);
-      }, 500);
-    });
+      }, 400);
+    }
+
+    function restart() {
+      if (animationId) cancelAnimationFrame(animationId);
+      startTime = null;
+      triggered = {};
+      silhouetteQueue = [];
+      allSilhouettes = [];
+      silhouettesLayer.innerHTML = '';
+      document.getElementById('progress-bar').style.width = '0%';
+      init();
+    }
+
+    window.addEventListener('load', init);
   </script>
 </body>
 </html>
