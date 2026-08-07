@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  body{
+    background:#104A65;
+    color:#F9F8EF;
+    padding:92px 90px 84px;
+    overflow:hidden;
+  }
+  /* immersive light — organic glow using the brand blues */
+  .glow{
+    position:absolute;
+    width:1200px;height:1200px;
+    right:-360px;top:-420px;
+    background:radial-gradient(circle at center,
+        rgba(182,209,237,.55) 0%,
+        rgba(163,192,189,.20) 34%,
+        rgba(16,74,101,0) 66%);
+    filter:blur(6px);
+    pointer-events:none;
+  }
+  .grade{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,
+        rgba(9,38,52,.15) 0%,
+        rgba(9,38,52,.0) 34%,
+        rgba(9,38,52,.55) 100%);
+    pointer-events:none;
+  }
+  .layer{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;}
+
+  .brand-left{color:#b6d1ed;}
+  .brand-left .wm{color:#F9F8EF;}
+  .brand-right{color:#b6d1ed;}
+
+  .stage{flex:1;display:flex;flex-direction:column;justify-content:flex-end;}
+  .eyebrow{font-size:28px;color:#b6d1ed;margin-bottom:32px;}
+  .num{font-size:452px;color:#F9F8EF;}
+  .num .sign{font-weight:500;color:#b6d1ed;}
+  .num .pct{font-size:206px;color:#b6d1ed;margin-left:.05em;margin-top:.05em;}
+  .label{
+    font-weight:300;
+    font-size:56px;
+    letter-spacing:-.015em;
+    color:#e5dee1;
+    margin-top:30px;
+  }
+  .label em{font-style:italic;color:#F9F8EF;}
+
+  .foot{margin-top:52px;border-top:1px solid rgba(182,209,237,.28);padding-top:36px;}
+  .detail{
+    font-weight:400;
+    font-size:38px;
+    line-height:1.34;
+    color:#dfeaf4;
+    max-width:88%;
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="grade"></div>
+
+  <div class="layer">
+    <div class="brandbar">
+      <div class="brand-left">
+        <svg class="mark" viewBox="377 480 500 303" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="377" y="480" width="500" height="112" rx="56" fill="currentColor"/>
+          <rect x="377" y="663" width="330" height="120" rx="60" fill="currentColor"/>
+          <circle cx="814" cy="723" r="63" fill="currentColor"/>
+        </svg>
+        <span class="wm">ask-it</span>
+      </div>
+      <div class="brand-right">Cottan<span class="sep">/</span>Paris 1840</div>
+    </div>
+
+    <div class="stage">
+      <div class="eyebrow">Résultat — Diagnostic IA</div>
+      <div class="num"><span class="sign">+</span>38<span class="pct">%</span></div>
+      <div class="label">de <em>taux de conversion</em></div>
+      <div class="foot">
+        <div class="detail">Le diagnostic de peau par IA conçu pour Cottan&nbsp;— transformer chaque visiteuse en cliente.</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

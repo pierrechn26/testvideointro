@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  body{
+    background:#E9D6BD;
+    color:#13181B;
+    padding:100px 90px 90px;
+    align-items:center;
+    text-align:center;
+  }
+  .brandbar{justify-content:center;gap:0;}
+  .brand-left{color:#FB4F14;}
+  .brand-left .wm{color:#13181B;}
+  .cobrand{
+    display:flex;align-items:center;gap:22px;
+    font-weight:500;font-size:23px;letter-spacing:.20em;text-transform:uppercase;color:#104A65;
+  }
+  .cobrand .x{opacity:.5;font-size:20px;}
+
+  .stage{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;}
+  .eyebrow{font-size:26px;color:#104A65;margin-bottom:44px;}
+  .rule{width:64px;height:2px;background:#FB4F14;margin:0 auto 44px;}
+  .num{font-size:432px;color:#104A65;justify-content:center;}
+  .num .sign{font-weight:500;color:#FB4F14;}
+  .num .pct{font-size:196px;color:#FB4F14;margin-left:.05em;margin-top:.05em;}
+  .label{
+    font-weight:300;
+    font-size:52px;
+    letter-spacing:-.01em;
+    color:#13181B;
+    margin-top:28px;
+  }
+  .label em{font-style:italic;}
+
+  .detail{
+    font-weight:400;
+    font-size:36px;
+    line-height:1.36;
+    color:#4a4034;
+    max-width:80%;
+    margin:0 auto;
+  }
+</style>
+</head>
+<body>
+
+  <div class="cobrand">
+    <span class="brand-left" style="display:flex;align-items:center;gap:14px;">
+      <svg class="mark" viewBox="377 480 500 303" style="width:40px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="377" y="480" width="500" height="112" rx="56" fill="currentColor"/>
+        <rect x="377" y="663" width="330" height="120" rx="60" fill="currentColor"/>
+        <circle cx="814" cy="723" r="63" fill="currentColor"/>
+      </svg>
+      <span class="wm">ask-it</span>
+    </span>
+    <span class="x">✕</span>
+    <span>Cottan Paris</span>
+  </div>
+
+  <div class="stage">
+    <div class="eyebrow">Résultat — Diagnostic IA</div>
+    <div class="rule"></div>
+    <div class="num"><span class="sign">+</span>38<span class="pct">%</span></div>
+    <div class="label">de <em>taux de conversion</em></div>
+  </div>
+
+  <div class="detail">Le diagnostic de peau par IA conçu pour Cottan&nbsp;— transformer chaque visiteuse en cliente.</div>
+
+</body>
+</html>
