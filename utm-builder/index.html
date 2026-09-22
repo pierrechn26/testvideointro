@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>UTM Builder — Prométhée Promotion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>UTM Builder</h1>
+    <span class="tag" id="societe">Prométhée Promotion</span>
+  </div>
+  <div class="meta">Référentiel v<span id="version">1.0</span> — toute source de trafic doit passer par cet outil.</div>
+</header>
+
+<nav class="tabs">
+  <button data-tab="gen" class="active">1 · Générateur</button>
+  <button data-tab="lot">2 · Campagne multi-canaux</button>
+  <button data-tab="registre">3 · Registre</button>
+  <button data-tab="decodeur">Décodeur</button>
+  <button data-tab="crm">Intégration CRM</button>
+  <button data-tab="nomenclature">Nomenclature</button>
+  <button data-tab="config">Paramètres</button>
+</nav>
+
+<main>
+
+<!-- ============ ONGLET 1 : GÉNÉRATEUR ============ -->
+<section class="panel active" id="panel-gen">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2><span class="step">1</span> Destination</h2>
+        <div class="body">
+          <label class="field">
+            <span>Landing page</span>
+            <select id="g-page"></select>
+          </label>
+          <label class="field" id="g-url-wrap" style="display:none">
+            <span>URL personnalisée <span class="hint">— doit commencer par https://</span></span>
+            <input type="url" id="g-url" placeholder="https://mon-programme.vercel.app/contact">
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="step">2</span> Campagne</h2>
+        <div class="body">
+          <div class="row">
+            <label class="field"><span>Mois de diffusion</span><input type="month" id="g-mois"></label>
+            <label class="field"><span>Programme</span><select id="g-programme"></select></label>
+          </div>
+          <label class="field"><span>Objectif</span><select id="g-objectif"></select></label>
+          <label class="field">
+            <span>utm_campaign <span class="hint">— généré automatiquement, modifiable</span></span>
+            <input type="text" id="g-campagne">
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="step">3</span> Canal &amp; création</h2>
+        <div class="body">
+          <label class="field"><span>Canal <span class="hint">— fige le couple source / medium</span></span><select id="g-canal"></select></label>
+          <div id="g-canal-info"></div>
+          <label class="field">
+            <span>utm_content <span class="hint">— le format / la création / l'emplacement</span></span>
+            <input type="text" id="g-content" list="g-content-list" placeholder="ex. carrousel-3-visuels">
+            <datalist id="g-content-list"></datalist>
+          </label>
+          <label class="field">
+            <span>utm_term <span class="hint">— mot-clé (search) ou audience (social ads) — optionnel</span></span>
+            <input type="text" id="g-term" list="g-term-list" placeholder="ex. lookalike-1">
+            <datalist id="g-term-list"></datalist>
+          </label>
+          <label class="field">
+            <span>utm_id <span class="hint">— identifiant de campagne côté régie / CRM — optionnel</span></span>
+            <input type="text" id="g-id" placeholder="ex. 2026-04-vm-meta-01">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>Lien final</h2>
+        <div class="body">
+          <div id="g-alerts"></div>
+          <div class="url-box" id="g-result">—</div>
+          <div class="actions" style="margin-top:14px">
+            <button class="btn" id="g-copy">Copier le lien</button>
+            <button class="btn sand" id="g-save">Enregistrer au registre</button>
+            <button class="btn ghost" id="g-qr">QR code</button>
+            <button class="btn ghost" id="g-open">Tester</button>
+          </div>
+          <table class="params-table" id="g-params"></table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Contrôle de cohérence</h2>
+        <div class="body" id="g-check" style="font-size:13px;color:var(--muted)">Sélectionnez un canal.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONGLET 2 : LOT ============ -->
+<section class="panel" id="panel-lot">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2><span class="step">1</span> Destination &amp; campagne</h2>
+        <div class="body">
+          <label class="field"><span>Landing page</span><select id="l-page"></select></label>
+          <label class="field" id="l-url-wrap" style="display:none">
+            <span>URL personnalisée</span>
+            <input type="url" id="l-url" placeholder="https://...">
+          </label>
+          <div class="row">
+            <label class="field"><span>Mois</span><input type="month" id="l-mois"></label>
+            <label class="field"><span>Programme</span><select id="l-programme"></select></label>
+          </div>
+          <label class="field"><span>Objectif</span><select id="l-objectif"></select></label>
+          <label class="field"><span>utm_campaign</span><input type="text" id="l-campagne"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span class="step">2</span> Sur quels canaux communiquez-vous ? <span class="count-badge" id="l-count">0</span></h2>
+        <div class="body">
+          <div class="actions" style="margin-bottom:12px">
+            <button class="btn ghost sm" data-preset="paid">Tout le paid</button>
+            <button class="btn ghost sm" data-preset="organique">Tout l'organique</button>
+            <button class="btn ghost sm" data-preset="email">E-mail / CRM</button>
+            <button class="btn ghost sm" data-preset="offline">Offline / QR</button>
+            <button class="btn ghost sm" data-preset="none">Tout décocher</button>
+          </div>
+          <div id="l-canaux"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Liens générés</h2>
+        <div class="body">
+          <div class="actions" style="margin-bottom:14px">
+            <button class="btn" id="l-gen">Générer les liens</button>
+            <button class="btn ghost" id="l-copy-all">Tout copier</button>
+            <button class="btn ghost" id="l-csv">Export CSV</button>
+            <button class="btn sand" id="l-save-all">Enregistrer au registre</button>
+          </div>
+          <div class="table-wrap"><table class="data" id="l-table"></table></div>
+          <div class="empty" id="l-empty">Sélectionnez vos canaux puis cliquez sur « Générer les liens ».</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONGLET 3 : REGISTRE ============ -->
+<section class="panel" id="panel-registre">
+  <div class="card">
+    <h2>Registre des liens tracés — plan de taggage</h2>
+    <div class="body">
+      <div class="actions" style="margin-bottom:14px">
+        <input type="text" id="r-search" placeholder="Rechercher (programme, canal, campagne…)" style="max-width:320px">
+        <button class="btn ghost" id="r-csv">Export CSV</button>
+        <button class="btn ghost" id="r-clear">Vider le registre</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">
+        Le registre est stocké dans ce navigateur (localStorage). Exportez-le en CSV pour le partager à l'équipe
+        ou l'archiver dans le Drive.
+      </p>
+      <div class="table-wrap"><table class="data" id="r-table"></table></div>
+      <div class="empty" id="r-empty">Aucun lien enregistré.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DÉCODEUR ============ -->
+<section class="panel" id="panel-decodeur">
+  <div class="grid">
+    <div class="card">
+      <h2>Analyser une URL existante</h2>
+      <div class="body">
+        <label class="field">
+          <span>Collez une URL taguée</span>
+          <textarea id="d-input" placeholder="https://villa-marceau.vercel.app/?utm_source=..."></textarea>
+        </label>
+        <div class="actions"><button class="btn" id="d-go">Analyser</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Diagnostic</h2>
+      <div class="body" id="d-out"><p style="color:var(--muted);font-size:13px">En attente d'une URL.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRM ============ -->
+<section class="panel" id="panel-crm">
+  <div class="card">
+    <h2>Faire remonter les UTM dans le CRM</h2>
+    <div class="body doc">
+      <h3>Le principe en 3 étapes</h3>
+      <ol>
+        <li><strong>Capter</strong> : le script <code class="inline">utm-capture.js</code> lit les paramètres UTM à l'arrivée du visiteur et les stocke (premier contact + dernier contact) pendant 90 jours.</li>
+        <li><strong>Injecter</strong> : au moment où le formulaire s'affiche, le script remplit automatiquement les champs cachés du formulaire.</li>
+        <li><strong>Mapper</strong> : dans le CRM, ces champs alimentent des propriétés du contact/lead, exploitables en reporting.</li>
+      </ol>
+
+      <h3>1. Champs à créer dans le CRM</h3>
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th>Champ CRM</th><th>Type</th><th>Rempli par</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">utm_source</td><td>Texte</td><td>Script</td><td>Plateforme d'origine (dernier contact)</td></tr>
+          <tr><td class="mono">utm_medium</td><td>Texte</td><td>Script</td><td>Type de canal</td></tr>
+          <tr><td class="mono">utm_campaign</td><td>Texte</td><td>Script</td><td>Campagne / programme / objectif</td></tr>
+          <tr><td class="mono">utm_content</td><td>Texte</td><td>Script</td><td>Création / emplacement</td></tr>
+          <tr><td class="mono">utm_term</td><td>Texte</td><td>Script</td><td>Mot-clé ou audience</td></tr>
+          <tr><td class="mono">utm_id</td><td>Texte</td><td>Script</td><td>ID campagne régie</td></tr>
+          <tr><td class="mono">first_utm_source</td><td>Texte</td><td>Script</td><td>Source du <em>premier</em> contact (attribution first-touch)</td></tr>
+          <tr><td class="mono">first_utm_campaign</td><td>Texte</td><td>Script</td><td>Campagne du premier contact</td></tr>
+          <tr><td class="mono">gclid / fbclid / li_fat_id / ttclid</td><td>Texte</td><td>Script</td><td>Réconciliation avec les régies, import de conversions offline</td></tr>
+          <tr><td class="mono">landing_page</td><td>Texte</td><td>Script</td><td>Page d'entrée sur le site</td></tr>
+          <tr><td class="mono">referrer</td><td>Texte</td><td>Script</td><td>Site référent</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>2. Installation sur une landing page Vercel (HTML / Next.js)</h3>
+      <p>Copiez <code class="inline">snippet/utm-capture.js</code> dans <code class="inline">/public/utm-capture.js</code> puis chargez-le :</p>
+      <pre class="code">&lt;!-- HTML statique : dans le &lt;head&gt; --&gt;
+&lt;script src="/utm-capture.js" defer&gt;&lt;/script&gt;
+
+// Next.js (app/layout.tsx)
+import Script from 'next/script'
+&lt;Script src="/utm-capture.js" strategy="afterInteractive" /&gt;</pre>
+
+      <h3>3. Installation sur une landing page Lovable (React / SPA)</h3>
+      <p>Lovable génère une application React : ajoutez le script dans <code class="inline">index.html</code>, ou demandez à Lovable
+      « ajoute ce script dans index.html et ajoute des champs cachés utm_* à mon formulaire ». Le script gère la navigation
+      SPA et réinjecte les champs quand le formulaire apparaît (MutationObserver).</p>
+      <pre class="code">&lt;!-- index.html, avant &lt;/head&gt; --&gt;
+&lt;script src="/utm-capture.js"&gt;&lt;/script&gt;
+
+// Dans un composant React, pour envoyer vers votre API / CRM :
+const utms = window.PrometheeUTM.get();   // { utm_source, ..., first_utm_source, gclid, ... }
+fetch('/api/lead', { method: 'POST', body: JSON.stringify({ ...form, ...utms }) })</pre>
+
+      <h3>4. Champs cachés à ajouter dans chaque formulaire</h3>
+      <pre class="code">&lt;input type="hidden" name="utm_source"&gt;
+&lt;input type="hidden" name="utm_medium"&gt;
+&lt;input type="hidden" name="utm_campaign"&gt;
+&lt;input type="hidden" name="utm_content"&gt;
+&lt;input type="hidden" name="utm_term"&gt;
+&lt;input type="hidden" name="utm_id"&gt;
+&lt;input type="hidden" name="first_utm_source"&gt;
+&lt;input type="hidden" name="first_utm_campaign"&gt;
+&lt;input type="hidden" name="gclid"&gt;
+&lt;input type="hidden" name="landing_page"&gt;
+&lt;input type="hidden" name="referrer"&gt;</pre>
+      <p>Le script les remplit seul, quel que soit le CRM (HubSpot, Pipedrive, Salesforce, Zoho, webhook Make/Zapier).
+      Pour les formulaires embarqués HubSpot, il suffit de créer les propriétés du même nom : le script écoute aussi
+      l'événement d'affichage du formulaire.</p>
+
+      <h3>5. Recommandation d'attribution</h3>
+      <ul>
+        <li><strong>first_utm_*</strong> = ce qui a fait connaître le programme (haut de funnel, utile en immobilier où le cycle dure plusieurs semaines).</li>
+        <li><strong>utm_*</strong> (dernier contact) = ce qui a déclenché la prise de contact.</li>
+        <li>Dans le CRM, construisez le reporting « coût par lead » et « coût par réservation » sur <strong>utm_campaign</strong> + <strong>utm_source</strong>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOMENCLATURE ============ -->
+<section class="panel" id="panel-nomenclature">
+  <div class="card">
+    <h2>Règles de nommage</h2>
+    <div class="body doc">
+      <ul>
+        <li>Tout en <strong>minuscules</strong>, <strong>sans accent</strong>, <strong>sans espace</strong> — le tiret <code class="inline">-</code> sépare les mots.</li>
+        <li>Le underscore <code class="inline">_</code> est réservé aux blocs de <code class="inline">utm_campaign</code>.</li>
+        <li>Structure imposée : <code class="inline">utm_campaign = AAAA-MM_programme_objectif</code> — ex. <code class="inline">2026-04_villa-marceau_lancement</code>.</li>
+        <li>Jamais d'information personnelle (nom, e-mail, téléphone) dans une UTM : l'URL est publique et finit dans l'analytics.</li>
+        <li>Une UTM ne se met <strong>jamais</strong> sur un lien interne au site : cela casse la session et réattribue le lead.</li>
+        <li>Google Ads : garder l'auto-tagging (gclid) actif et poser les UTM via le suffixe d'URL finale.</li>
+      </ul>
+      <h3>Les 6 paramètres</h3>
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th>Paramètre</th><th>Question à laquelle il répond</th><th>Exemple</th><th>Obligatoire</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">utm_source</td><td>Quelle plateforme envoie le trafic ?</td><td class="mono">linkedin</td><td>Oui</td></tr>
+          <tr><td class="mono">utm_medium</td><td>Quel type de canal ?</td><td class="mono">paid-social</td><td>Oui</td></tr>
+          <tr><td class="mono">utm_campaign</td><td>Quelle opération commerciale ?</td><td class="mono">2026-04_villa-marceau_lancement</td><td>Oui</td></tr>
+          <tr><td class="mono">utm_content</td><td>Quelle création / quel emplacement ?</td><td class="mono">carrousel-3-visuels</td><td>Recommandé</td></tr>
+          <tr><td class="mono">utm_term</td><td>Quel mot-clé ou quelle audience ?</td><td class="mono">lookalike-1</td><td>Search / social ads</td></tr>
+          <tr><td class="mono">utm_id</td><td>Quel identifiant côté régie ?</td><td class="mono">2026-04-vm-meta-01</td><td>Optionnel</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Mapping complet des sources de trafic <span class="count-badge" id="n-count"></span></h2>
+    <div class="body">
+      <div class="actions" style="margin-bottom:14px">
+        <input type="text" id="n-search" placeholder="Filtrer un canal…" style="max-width:280px">
+        <button class="btn ghost" id="n-csv">Exporter le référentiel (CSV)</button>
+      </div>
+      <div class="table-wrap"><table class="data" id="n-table"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARAMÈTRES ============ -->
+<section class="panel" id="panel-config">
+  <div class="grid">
+    <div class="card">
+      <h2>Ajouter une landing page</h2>
+      <div class="body">
+        <label class="field"><span>Libellé</span><input type="text" id="c-lp-label" placeholder="LP — Résidence Horizon (Lovable)"></label>
+        <label class="field"><span>URL</span><input type="url" id="c-lp-url" placeholder="https://horizon.lovable.app"></label>
+        <label class="field"><span>Hébergement</span>
+          <select id="c-lp-host"><option value="vercel">Vercel</option><option value="lovable">Lovable</option><option value="autre">Autre</option></select>
+        </label>
+        <label class="field"><span>Programme rattaché</span><select id="c-lp-prog"></select></label>
+        <div class="actions"><button class="btn" id="c-lp-add">Ajouter</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Ajouter un programme</h2>
+      <div class="body">
+        <label class="field"><span>Nom commercial</span><input type="text" id="c-pr-label" placeholder="Résidence Horizon — Nantes (44)"></label>
+        <label class="field"><span>Identifiant <span class="hint">— généré, modifiable</span></span><input type="text" id="c-pr-id" placeholder="residence-horizon"></label>
+        <div class="actions"><button class="btn" id="c-pr-add">Ajouter</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Éléments ajoutés localement</h2>
+    <div class="body">
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">
+        Ces ajouts ne vivent que dans votre navigateur. Pour les partager à toute l'équipe, exportez-les puis
+        collez-les dans <code class="inline">assets/taxonomy.js</code> (ou transmettez le fichier au développeur).
+      </p>
+      <div class="actions" style="margin-bottom:14px">
+        <button class="btn ghost" id="c-export">Exporter (JSON)</button>
+        <button class="btn ghost" id="c-reset">Réinitialiser</button>
+      </div>
+      <div id="c-list"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="toast"></div>
+<div class="modal" id="qr-modal">
+  <div class="inner">
+    <h3 style="font-size:16px;margin-bottom:6px">QR code</h3>
+    <p style="font-size:12px;color:var(--muted)" id="qr-url"></p>
+    <canvas id="qr-canvas"></canvas>
+    <div class="actions" style="justify-content:center">
+      <button class="btn ghost" id="qr-dl">Télécharger (PNG)</button>
+      <button class="btn" id="qr-close">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
+<script src="assets/taxonomy.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test de capture UTM — Prométhée Promotion</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #16202c; }
+  h1 { font-size: 20px; } h2 { font-size: 15px; margin-top: 28px; }
+  label { display: block; margin-bottom: 12px; font-size: 14px; }
+  input[type=text], input[type=email] { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; }
+  button { background: #0d2137; color: #fff; border: 0; padding: 10px 18px; border-radius: 6px; cursor: pointer; }
+  pre { background: #0d2137; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
+  .hint { color: #64748b; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1>Page de test — capture UTM</h1>
+  <p class="hint">
+    Ouvrez cette page avec des UTM pour vérifier la capture, par exemple :<br>
+    <code>exemple-formulaire.html?utm_source=linkedin&amp;utm_medium=paid-social&amp;utm_campaign=2026-04_villa-marceau_lancement&amp;utm_content=carrousel&amp;gclid=TEST123</code>
+  </p>
+
+  <h2>Formulaire de contact</h2>
+  <form id="lead-form">
+    <label>Nom <input type="text" name="nom" required></label>
+    <label>E-mail <input type="email" name="email" required></label>
+
+    <!-- Champs cachés remplis automatiquement par utm-capture.js -->
+    <input type="hidden" name="utm_source">
+    <input type="hidden" name="utm_medium">
+    <input type="hidden" name="utm_campaign">
+    <input type="hidden" name="utm_content">
+    <input type="hidden" name="utm_term">
+    <input type="hidden" name="utm_id">
+    <input type="hidden" name="first_utm_source">
+    <input type="hidden" name="first_utm_campaign">
+    <input type="hidden" name="gclid">
+    <input type="hidden" name="fbclid">
+    <input type="hidden" name="landing_page">
+    <input type="hidden" name="referrer">
+
+    <button type="submit">Envoyer</button>
+  </form>
+
+  <h2>Ce qui partira vers le CRM</h2>
+  <pre id="out">—</pre>
+
+<script src="utm-capture.js"></script>
+<script>
+  function refresh() {
+    document.getElementById('out').textContent = JSON.stringify(window.PrometheeUTM.payload(), null, 2);
+  }
+  setTimeout(refresh, 200);
+  document.getElementById('lead-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = {};
+    new FormData(e.target).forEach(function (v, k) { data[k] = v; });
+    document.getElementById('out').textContent = JSON.stringify(data, null, 2);
+    alert('Formulaire non envoyé (page de test). Les données visibles ci-dessous sont celles qui iraient au CRM.');
+  });
+</script>
+</body>
+</html>
